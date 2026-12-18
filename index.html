@@ -119,28 +119,41 @@ h1 span{color:var(--acc)}
  .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
  h1{font-size:48px}
 }
-.land{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 36px);margin:14px 18px 0;height:50px;border-radius:16px;border:1px solid rgba(255,255,255,.45);color:#1a1206;font:inherit;font-weight:700;font-size:16px;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),var(--acc);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.35)}
-.pill.land2{width:calc(100% - 36px);margin:14px 18px 0;--pc:var(--c)}
-.land2 .ic svg{animation:spin 2.4s ease-in-out infinite}
-@keyframes spin{0%,60%{transform:rotate(0)}80%,100%{transform:rotate(-90deg)}}
-#reader{position:fixed;inset:0;z-index:1000;background:radial-gradient(70% 70% at 50% 55%,color-mix(in srgb,var(--c) 30%,#120b06),#050302)}
-#reader[hidden]{display:none}
-#rot{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center}
-#rot .stage{padding:0;width:100%;height:100%;align-items:center;touch-action:none;perspective:2600px}
-#rot .book{transform:translateX(var(--sx,0%))}
-#rot .shadow{display:none}
-.rb{position:absolute;z-index:500;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:#fff;font:inherit;cursor:pointer;width:84px}
-.rb .rc{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 80%,#000));border:1px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px -4px color-mix(in srgb,var(--c) 60%,transparent),0 3px 8px rgba(0,0,0,.4);transition:transform .15s}
-.rb:active .rc{transform:scale(.92)}
-.rb .rl{font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.rb[disabled]{opacity:.3;pointer-events:none}
-#rclose .rc{width:44px;height:44px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);box-shadow:none}
-#rclose{top:12px;right:8px}
-#rprev{top:50%;right:8px;transform:translateY(-50%)}#rnext{top:50%;left:8px;transform:translateY(-50%)}
-.rhint{position:absolute;z-index:500;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border-radius:99px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);opacity:0;transition:opacity .5s}
-.rhint.on{opacity:1}
+ 
+.pill.summaryBtn{width:calc(100% - 36px);margin:14px 18px 0;--pc:var(--c);font-size:clamp(15px,4.5vw,18px)}
+#brief{width:min(440px,calc(100% - 26px));max-width:none;max-height:90vh;max-height:90dvh;margin:auto;padding:0;border-radius:26px;border:1px solid #ffffff30;background:linear-gradient(155deg,#2d1e13,#130e0b 68%);color:#fff;box-shadow:0 18px 60px #0009;overflow:hidden}
+#brief[open]{display:flex;flex-direction:column}
+#brief::backdrop{background:#080401bc;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+body:has(#brief[open]){overflow:hidden}
+#brief .shead{margin:0;padding:16px;gap:10px;border-bottom:1px solid #ffffff1c}
+#brief img{height:74px;width:56px;object-fit:contain;background:none;border-radius:0;flex:none}
+#brief .sx{flex:none}
+#brief small{color:#ffce75;font-weight:700}
+#brief h2{font-size:clamp(16px,4.7vw,20px);margin:2px 0 0;line-height:1.55}
+.briefBody{overflow:auto;overscroll-behavior:contain;min-height:0;padding:15px 19px 4px;line-height:1.9;font-size:clamp(16px,4.4vw,18px)}
+.briefBody p{margin:0}
+.briefMoral{background:#ffbf4110;border-inline-start:3px solid #ffc353;border-radius:12px;padding:9px 13px;margin-top:15px;font-size:16px}
+.briefMoral b{color:#ffca62;font-size:14px}
+#brief .pill{--pc:var(--c);margin:18px 16px;width:calc(100% - 32px);height:60px;flex:none;font-size:clamp(15px,4.6vw,19px);gap:5px;padding-inline-start:10px}
+@media(max-height:460px){#brief .shead{padding:6px 14px}#brief img,#brief small{display:none}#brief .pill{height:50px;margin-block:8px}}
 
-
+#ordf{max-height:96vh;max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
+body:has(#sheet.on){overflow:hidden}
+#ordf .fl{margin:8px 0}
+#ordf .fl input,#ordf .fl textarea{padding:9px 13px;display:block}
+#ordf .sx{flex:none}
+#phoneTip{display:block;font-size:13px;color:#ffd17c;margin:4px}
+.bad #phoneTip,#qtyError{color:#ff9c9c}
+#qty{border:0;margin:12px 0 0;padding:0;min-width:0}
+#qty legend{font-size:15px;padding:0 4px}
+#qty label{display:flex;align-items:center;gap:9px;min-height:48px;margin-top:7px;border-radius:15px;border:1px solid #ffffff2d;background:#ffffff0b;padding:7px 12px;cursor:pointer;line-height:1.45;font-size:15px}
+#qty input{margin:0;accent-color:#ffbc36;width:19px;height:19px;flex:none}
+#qty label:has(:checked){background:#ffc04a18;border-color:#ffbf45}
+#qty label:focus-within{outline:2px solid #ffcd69;outline-offset:1px}
+#qty small{font-size:13px;color:#ffcf72;margin-inline-start:auto;white-space:nowrap}
+#qtyError{font-size:14px;margin:6px 4px}
+#ordf .send{font-size:clamp(14px,4.5vw,18px)}
+@media(max-width:365px){#qty label{font-size:14px;gap:6px;padding:7px}#qty small{font-size:12px}}
 #sheet{position:fixed;inset:0;z-index:2000}
 #sheet[hidden]{display:none}
 .sbg{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
@@ -198,7 +211,7 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
 .pill.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.3)}
 .pill.ghost .ic{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
 .pill[disabled]{opacity:.35;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.card .pic,.card .glass{animation:none}.land span{animation:none}body::before,body::after{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.card .pic,.card .glass{animation:none}body::before,body::after{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
 
 @media(max-width:700px){
 .card{flex:0 0 46%}
@@ -246,7 +259,8 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
 
   <section id="story">
     <div class="top"><button class="back" id="back" aria-label="گەڕانەوە">→</button><h2 id="sTitle"></h2><span class="tag" id="sTag"></span></div>
-    <button class="pill land2" id="land"><span class="tx">بیکە بە پانی و بیخوێنەرەوە</span><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 4.5a6 6 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
+    <button type="button" class="pill summaryBtn" id="summaryBtn" aria-haspopup="dialog" aria-controls="brief"><span class="tx">پوختەی چیرۆکەکە بخوێنەوە</span><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>
+</button>
     <div class="layout">
      <div><div class="stage" id="stage"><div class="book" id="book"></div></div><div class="dots" id="dots"></div></div>
      <div><div class="intro" id="intro" hidden><b id="introB">✨ لەم کتێبەدا تەنها ٢ لاپەڕەی سەرەتا بە وێنە کراوە</b><span id="introS">تا ببینیت وێنەی منداڵەکەت چۆن دەگۆڕێت. لە لاپەڕەکانی تردا، وێنەی منداڵەکەت لە شوێنی خۆی دادەنرێت.</span></div><div class="text" id="txt"></div>
@@ -263,18 +277,23 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
   <span class="grab"></span>
   <div class="shead"><img id="sImg" alt=""><div><b id="sName"></b><small>کتێبی ٣٢ لاپەڕەیی تایبەت</small></div><button type="button" class="sx" id="sx" aria-label="داخستن">✕</button></div>
   <label class="fl"><span>ناوی منداڵەکە</span><input id="fName" autocomplete="off" placeholder="بۆ نموونە: ئارام"></label>
-  <label class="fl"><span>ژمارەی مۆبایل</span><input id="fPhone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx"></label>
+  <label class="fl"><span>ژمارەی مۆبایل</span><input id="fPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" aria-describedby="phoneTip" placeholder="07xx xxx xxxx"><small id="phoneTip">تکایە ژمارەکەت بە ئینگلیزی بنووسە <bdi dir="ltr">(0–9)</bdi></small></label>
   <label class="fl"><span>ناونیشان</span><textarea id="fAddr" rows="2" placeholder="شار، گەڕەک، نزیک..."></textarea></label>
+  <fieldset id="qty"><legend>ژمارەی کتێب هەڵبژێرە</legend>
+   <label><input type="radio" name="qty" required value="one"><b>١ کتێب — ١٣،٠٠٠ دینار</b><small>گەیاندن خۆڕاییە</small></label>
+   <label><input type="radio" name="qty" value="two"><b>٢ کتێب — ١٧،٠٠٠ دینار</b><small>گەیاندن خۆڕاییە</small></label>
+   <label><input type="radio" name="qty" value="other"><b>ژمارەیەکی تر</b></label>
+   <p hidden role="alert" id="qtyError">تکایە یەکێک لە سێ هەڵبژاردەکە هەڵبژێرە.</p>
+  </fieldset>
   <a class="pill send" id="send" href="#" target="_blank" rel="noopener"><span class="tx">ناردنی داواکاری بۆ واتسئاپ</span><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <p class="snote">دوای ناردن، وێنەی منداڵەکەتان لە واتسئاپ بۆمان بنێرن.</p>
  </form>
 </div>
-<div id="reader" hidden><div id="rot">
-<button class="rb" id="rclose"><span class="rc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="rl">داخستن</span></button>
-<button class="rb" id="rprev"><span class="rc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rl">پێشوو</span></button>
-<button class="rb" id="rnext"><span class="rc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rl">دواتر</span></button>
-<div class="rhint" id="rhint">پەنجە ڕابکێشە یان دوگمەکان دابگرە بۆ هەڵدانەوەی لاپەڕە</div>
-</div></div>
+<dialog id="brief" aria-labelledby="briefTitle" dir="rtl">
+ <div class="shead"><img id="briefArt" alt=""><div><small>پوختەی چیرۆکەکە</small><h2 id="briefTitle"></h2></div><button id="briefClose" class="sx" type="button" aria-label="داخستن" autofocus>✕</button></div>
+ <div class="briefBody" tabindex="0"><p id="briefText"></p><div class="briefMoral"><b>وانەی چیرۆک</b><p id="briefLesson"></p></div></div>
+ <button type="button" class="pill" id="briefOrder"><span class="tx">گەڕانەوە بۆ داواکردن</span><span class="ic" aria-hidden="true">←</span></button>
+</dialog>
 <script>
 {
 const S={
@@ -657,6 +676,7 @@ function bend(lf,on){if(!!lf._seg===on)return;lf._seg=on;const i=+lf.dataset.i,p
   lf.innerHTML=on?segHTML(pf,pb):face(pf,'f')+face(pb,'b');lf.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});lf._sg=on?[...lf.querySelectorAll('.sg')].filter(x=>x.dataset.k!=='0'):[]}
 const G=0, FAN=4.2;
 function resetTurns(){
+ if(brief.open)brief.close();
  drag=null;pendingTurn=0;
  leaves.forEach(lf=>cancelAnimationFrame(lf._raf));
  HOLD=performance.now()+3000;
@@ -740,7 +760,7 @@ function show(j,anim=true){
   const hs=$('txt').querySelectorAll('h4'),ps=$('txt').querySelectorAll('p');
   vis.forEach((p,i)=>{hs[i].textContent=p.x[0];ps[i].textContent=p.x[1]});
   [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===idx-MIN));
-  $('prev').disabled=idx===MIN;$('next').disabled=idx===MAX;$('rprev').disabled=idx===MIN;$('rnext').disabled=idx===MAX;
+  $('prev').disabled=idx===MIN;$('next').disabled=idx===MAX;
 }
 let pendingTurn=0;
 const turning=()=>leaves.some(lf=>lf._mv);
@@ -758,7 +778,7 @@ function go(j){
 }
 let HOLD=0;
 setInterval(()=>{
- if(!cur||document.hidden||drag||turning()||!$('sheet').hidden||performance.now()<HOLD)return;
+ if(!cur||brief.open||document.hidden||drag||turning()||!$('sheet').hidden||performance.now()<HOLD)return;
  if(idx<MAX)show(idx+1);
 },3000);
 $('stage').addEventListener('pointerdown',()=>{HOLD=performance.now()+7000},true);
@@ -766,45 +786,67 @@ $('stage').addEventListener('pointerdown',()=>{HOLD=performance.now()+7000},true
 
 const WA='9647510589488'; // WhatsApp number, e.g. 9647701234567
 let curKey='';
-function waLink(){const t=cur?cur.t:'';const msg=`سڵاو، دەمەوێت کتێبی «${t}» داوا بکەم.\nناوی منداڵ: ${$('fName').value.trim()}\nژمارەی مۆبایل: ${$('fPhone').value.trim()}\nناونیشان: ${$('fAddr').value.trim()}`;return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
-function openSheet(){if(!cur)return;$('sName').textContent=cur.t;$("sImg").src=`cfg-${curKey}.webp`;$('sheet').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$('sheet').classList.add('on')));$('send').href=waLink()}
-function closeSheet(){$('sheet').classList.remove('on');setTimeout(()=>{$('sheet').hidden=true},450)}
-$('order2').onclick=openSheet;$('book').addEventListener('click',e=>{if(e.target.closest('.ctab')){if(RD)closeReader();openSheet()}});$('sx').onclick=closeSheet;$('sbg').onclick=closeSheet;
-['fName','fPhone','fAddr'].forEach(id=>$(id).addEventListener('input',()=>{$(id).parentNode.classList.remove('bad');$('send').href=waLink()}));
-$('send').addEventListener('click',e=>{let ok=true;[['fName',1],['fPhone',7],['fAddr',3]].forEach(([id,n])=>{const bad=$(id).value.replace(/\s/g,'').length<n;$(id).parentNode.classList.toggle('bad',bad);if(bad)ok=false});if(!ok){e.preventDefault();return}$('send').href=waLink()});
+function phoneDigits(){
+ return $('fPhone').value.trim().replace(/[\s()-]/g,'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
+}
+const quantity=()=>$('ordf').elements.namedItem('qty').value;
+const offers={one:'١ کتێب — ١٣،٠٠٠ دینار — گەیاندن خۆڕاییە',two:'٢ کتێب — ١٧،٠٠٠ دینار — گەیاندن خۆڕاییە',other:'ژمارەیەکی تر'};
+function waLink(){if(!quantity())return '#';const t=cur?cur.t:'';const msg=`سڵاو، دەمەوێت کتێبی «${t}» داوا بکەم.\nناوی منداڵ: ${$('fName').value.trim()}\nژمارەی مۆبایل: ${phoneDigits()}\nژمارەی کتێب: ${offers[quantity()]}\nناونیشان: ${$('fAddr').value.trim()}`;return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+let sheetTimer;function openSheet(){if(!cur)return;clearTimeout(sheetTimer);
+ if($('ordf').dataset.story!==curKey){
+   $('qty').querySelectorAll('input').forEach(r=>r.checked=false);
+   $('ordf').dataset.story=curKey;
+ }
+ $('qtyError').hidden=true;$('sName').textContent=cur.t;$("sImg").src=`cfg-${curKey}.webp`;$('sheet').hidden=false;$('ordf').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>$('sheet').classList.add('on')));$('send').href=waLink()}
+function closeSheet(){$('sheet').classList.remove('on');sheetTimer=setTimeout(()=>{$('sheet').hidden=true},450)}
+$('order2').onclick=openSheet;$('book').addEventListener('click',e=>{if(e.target.closest('.ctab')){openSheet()}});$('sx').onclick=closeSheet;$('sbg').onclick=closeSheet;
+$('qty').onchange=()=>{$('qtyError').hidden=true;$('send').href=waLink()};
+['fName','fPhone','fAddr'].forEach(id=>$(id).addEventListener('input',()=>{
+ const f=$(id);
+ if(id==='fPhone'){
+  const start=f.selectionStart,end=f.selectionEnd;
+  f.value=f.value.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+  if(start!==null)f.setSelectionRange(start,end);
+ }
+ f.parentNode.classList.remove('bad');f.removeAttribute('aria-invalid');$('send').href=waLink()
+}));
+$('send').addEventListener('click',e=>{
+ let first=null;
+ for(const [id,n] of [['fName',1],['fPhone',7],['fAddr',3]]){
+  const f=$(id),bad=id==='fPhone'?!/^\+?[0-9]{7,15}$/.test(phoneDigits()):f.value.replace(/\s/g,'').length<n;
+  f.parentNode.classList.toggle('bad',bad);f.setAttribute('aria-invalid',String(bad));
+  if(bad&&!first)first=f;
+ }
+ $('qtyError').hidden=!!quantity();
+ if(first||!quantity()){e.preventDefault();(first||$('qty').querySelector('input')).focus();return}
+ $('send').href=waLink();
+});
 $('ordf').addEventListener('submit',e=>e.preventDefault());
-let ROT=false,RD=false;
-const stHome=$('stage').parentNode;
-function fit(){
-  if(!RD)return;
-  const port=innerHeight>innerWidth;ROT=port;
-  const aw=port?innerHeight:innerWidth, ah=port?innerWidth:innerHeight;
-  const rt=$('rot');
-  rt.style.width=aw+'px';rt.style.height=ah+'px';
-  rt.style.transform=port?`translateX(${innerWidth}px) rotate(90deg)`:'none';
-  const bw=Math.min(aw-190,(ah-6)/.75);$('book').style.setProperty('--bw',bw+'px');
-}
-async function openReader(){
-  RD=true;setTimeout(()=>{$('rhint').classList.add('on');setTimeout(()=>$('rhint').classList.remove('on'),3800)},500);$('rot').insertBefore($('stage'),$('rot').firstChild);$('reader').hidden=false;document.body.style.overflow='hidden';fit();
-  try{await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('landscape');}catch(e){}
-  setTimeout(fit,300);
-}
-function closeReader(){
-  RD=false;ROT=false;$('reader').hidden=true;stHome.insertBefore($('stage'),stHome.firstChild);$('book').style.removeProperty('--bw');document.body.style.overflow='';
-  try{screen.orientation?.unlock?.()}catch(e){}
-  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
-}
-$('land').onclick=openReader;$('rclose').onclick=closeReader;
-$('rnext').onclick=()=>go(idx+1);$('rprev').onclick=()=>go(idx-1);
-addEventListener('resize',()=>setTimeout(fit,60));addEventListener('orientationchange',()=>setTimeout(fit,250));
+const briefs={"lion": ["منداڵەکەت داوا لە شێرێک دەکات مشکێکی بچووک ئازاد بکات. دواتر شێرەکە لە تۆڕێکدا گیر دەبێت. منداڵەکەت تۆڕەکە ڕادەگرێت و مشکەکە پەتەکان دەکڕۆژێت تا شێرەکە ئازاد دەبێت.", "بچووکیش دەتوانێت یارمەتیی گەورە بدات."], "turtle": ["کەروێشک گاڵتە بە هێواشیی کیسەڵ دەکات و پێکەوە پێشبڕکێ دەکەن. کەروێشک لە ڕێگا دەخەوێت. منداڵەکەت دەبینێت کیسەڵ هەنگاو بە هەنگاو دەڕوات و یەکەم دەگات.", "بە هەنگاوی بچووکیش دەگەیتە ئامانج."], "crow": ["منداڵەکەت دەبینێت قەلێکی تینوو بەردۆکە دەخاتە ناو دەفرێک تا ئاوەکە بەرز دەبێتەوە. کاتێک تۆپەکەی دەکەوێتە ناو لوولەیەک، بیری لە قەلەکە دەکاتەوە و بە ئاو تۆپەکە دەردەهێنێت.", "بە سەیرکردنی دەوروبەر فێری چارەسەر دەبین."], "wind": ["با هەرچەندە توندتر هەڵدەکات، منداڵەکەت چاکەتەکەی توندتر دەگرێت. خۆر بە گەرمایی وا دەکات خۆی دایبکەنێت. لە ماڵەوەش بە قسەی خۆش براکەی ڕازی دەکات یارییەکەی پێ بدات.", "قسەی نەرم دڵی خەڵک نەرم دەکات."], "ant": ["منداڵەکەت یارمەتیی مێروولە دەدات بۆ زستان خواردن کۆ بکاتەوە. کوللە هەموو هاوین یاری دەکات و زستان برسی دەبێت. هاوڕێکانی نانی لەگەڵ بەش دەکەن و بەهار ئەویش دەست بە کار دەکات.", "بۆ سبەی ئامادە بین و ئەمڕۆ هاوڕێمان لەبیر نەکەین."], "duck": ["جوجکەکان گاڵتە بە خۆڵە دەکەن چونکە لەوان ناچێت. منداڵەکەت هاوڕێی دەبێت و لە سەرما پەنای دەدات. بەهار خۆڵە دەبێتە قوویەکی سپی و هەر دووکیان هاوڕێ دەمێننەوە.", "هەر کەسێک بە جیاوازییەکانیەوە شایەنی خۆشەویستییە."], "hen": ["منداڵەکەت لەگەڵ مریشکە سوورەکە گەنم دەچێنێت و نان دەکات. هاوڕێکان تەنها کاتی نانخواردن دێن. مریشکەکە نانیان دەدات و ئەوانیش بەڵێن دەدەن جاری داهاتوو پێکەوە کار بکەن.", "هەموومان بەشدار بین، لە کارکردن و لە خۆشییەکەیدا."], "partridge": ["کەوێک گەڵایەک دەخاتە ناو ئاو و مێروولەیەک ڕزگار دەکات. دواتر ڕێوی لە کەوەکە نزیک دەبێتەوە. مێروولەکە پەنجەی ڕێوی دەگەزێت و کەوەکە دەرفەتی فڕینی دەبێت.", "چاکەیەکی بچووک ڕۆژێک دەگەڕێتەوە بۆ لات."], "soup": ["منداڵەکەت بە بەردێک و مەنجەڵێک ئاو دەست بە لێنانی شۆربا دەکات. هەر کەسێکی گوند شتێک دەهێنێت. لە کۆتاییدا شۆربایەکی خۆش بەشی هەمووان دەکات.", "کاتێک هەر یەکەمان کەمێک ببەخشین، بەشی هەموومان دەبێت."], "bears": ["منداڵەکەت لە دارستان ون دەبێت و دەچێتە ماڵی سێ ورچ. لە خواردنەکەیان دەخوات و کورسییەک دەشکێنێت. کە ورچەکان دەگەڕێنەوە، ڕاستییان پێ دەڵێت، لەگەڵ باوکە ورچ کورسییەکە چاک دەکاتەوە و ڕێگای ماڵەوە دەدۆزێتەوە.", "پێش دەستدان لە شتی خەڵک ئیزن وەربگرە."], "jack": ["منداڵەکەت بە دارێکی لۆبیادا سەردەکەوێت و لە سەر هەورەکان مریشکێکی دڵتەنگ دەبینێت. لە دەستی زەبەلاحەکە ڕزگاری دەکات و دەیباتەوە ماڵەوە. بە هێلکە زێڕینەکانی یارمەتیی خەڵک دەدات.", "ئەوەی هەتە لەگەڵ کەسانی پێویستدا بەشی بکە."], "shep": ["منداڵەکەت شوانێکە و بە گاڵتە هاوار دەکات «گورگ هات!» کاتێک بەڕاستی گورگ دێت، کەس باوەڕی پێ ناکات. بە گەڕان بەدوای مەڕەکان و ڕاستگۆیی، وردەوردە متمانەی خەڵک دەگەڕێنێتەوە.", "خەڵک بە کردارە ڕاستەکانمان متمانەمان پێ دەکەن."], "race": ["کەروێشک خۆی بە خێراترین ئاژەڵ دەزانێت. منداڵەکەت لە پێشبڕکێدا هانی کیسەڵ دەدات کە بەردەوام بێت. کیسەڵ دەباتەوە و دوو ڕکابەرەکە لە کۆتاییدا دەبنە هاوڕێ.", "هانی هاوڕێکەت بدە، تەنانەت ئەگەر هێواش بڕوات."], "puppet": ["بووکەڵە دارینەکە، پینۆ، بە قسەی ڕێوی هەڵدەخەڵەتێت. هەر جارێک درۆ دەکات لووتی درێژتر دەبێت. کە ڕاستی دەڵێت و دەگەڕێتەوە ماڵەوە، لووتی کورت دەبێتەوە و لە کۆتاییدا دەبێتە کوڕێکی ڕاستەقینە.", "ڕاستی بڵێ، تەنانەت ئەگەر هەڵەت کردبێت."], "sinbad": ["منداڵەکەت بە کەشتی دەچێتە سەفەر. دوای ڕەشەبایەک باڵندەیەکی بریندار دەدۆزێتەوە و باڵی دەبەستێت. باڵندەکە بەسەر دوورگەکەدا دەیفڕێنێت و دواتر بە یارمەتیی ئەستێرەکان ڕێگای ماڵەوە دەدۆزێتەوە.", "لە کاتی سەختیشدا دەتوانین یارمەتیی ئەوانی تر بدەین."], "redhood": ["منداڵەکەت سەبەتەیەک بۆ نەنکی دەبات و لە ڕێگا گوێ لە قسەی گورگ دەگرێت. گورگ پێش ئەو دەگات و خۆی دەکات بە نەنک. دارتاشەکە دێت، گورگ هەڵدێت و نەنکیش سەلامەتە.", "لە ڕێگای دیاریکراو مەدەرچۆ و قسە لەگەڵ نەناسراو مەکە."], "cinder": ["منداڵەکەت بە یارمەتیی پەرییەک دەچێتە ئاهەنگی کۆشک و پێڵاوێکی شووشەیی ون دەکات. پێڵاوەکە تەنها لە پێی ئەو دەگونجێت. زڕخوشکەکانی داوای لێبوردن دەکەن و ئەویش لێیان خۆش دەبێت.", "دەتوانین دوای دڵشکانیش بە میهرەبانی هەڵسوکەوت بکەین."], "goldi": ["منداڵەکەت لە ماڵی ورچەکان شۆربا دەخوات و کورسیی ورچە بچکۆلەکە دەشکێنێت. کە خاوەن ماڵەکان دێنەوە، دان بە هەڵەکەیدا دەنێت و داوای لێبوردن دەکات. ورچە بچکۆلەکە دەبێتە هاوڕێی.", "کە هەڵەت کرد، ڕاستی بڵێ و داوای لێبوردن بکە."], "thumb": ["کچێکی بچکۆلە لە ناو گوڵێکدا دەردەکەوێت و لە ماڵ دوور دەکەوێتەوە. چاودێریی پەڕەسێلکەیەکی بریندار دەکات. کە باڵندەکە چاک دەبێتەوە، دەیفڕێنێتەوە بۆ لای دایکی.", "میهرەبانی هاوڕێی نوێمان بۆ پەیدا دەکات."], "rapun": ["منداڵەکەت لە بورجێکی بەرزدا خەونی گەڕانەوە دەبینێت. قژە درێژەکەی دەهۆنێت و لە بورجەکە دادەبەزێت. باڵندەیەک ڕێگای پیشان دەدات تا دەگاتەوە باوەشی دایکی.", "بە هیوا و یارمەتیی هاوڕێ ڕێگا دەدۆزینەوە."], "bday_boy": ["لە ڕۆژی لەدایکبوونیدا، منداڵەکەت بە باڵۆنێک دەچێتە گەشت. لەگەڵ ورچێکی نانەوا و ڕۆبۆتێک ئاشنا دەبێت و لەسەر مانگ ئاهەنگ دەگێڕێت. لە ماڵەوە دیارییەکانی لەگەڵ خۆشەویستانی بەش دەکات.", "جوانترین دیاری ئەو کاتەیە کە پێکەوە بەسەری دەبەین."], "bday_girl": ["منداڵەکەت لە ڕۆژی لەدایکبوونیدا لەگەڵ یەکشاخێکی سپی دەچێتە گەشت. یارمەتیی کەروێشکێک دەدات گوڵە زێڕینەکەی بدۆزێتەوە. دەبێتە شاژنی ئاهەنگەکە و لە ماڵەوە کێکەکەی لەگەڵ هەمووان بەش دەکات.", "خۆشی کە بەشی دەکەین، زیاتر دەبێت."], "aladdin": ["منداڵەکەت لە ئەشکەوتێک چرایەکی سیحراوی دەدۆزێتەوە و بە یارمەتیی جنۆکەکە دەگەڕێتەوە لای دایکی. کە جادووگەرێک چراکە دەبات، بە زیرەکی دەیهێنێتەوە و بە دوا ئارەزووی جنۆکەکە ئازاد دەکات.", "دەتوانین بە تواناکانمان خەونی هاوڕێیەک بهێنینە دی."], "robin": ["منداڵەکەت دەبێتە تیرهاوێژێکی دارستان. بە تیر و پەت گالیسکەی گەنم ڕادەگرێت و گەنمەکە دەگەڕێنێتەوە بۆ خەڵکی گوند. پاشا بە ڕاستییەکە دەزانێت و گوندنشینان ئاهەنگ دەگێڕن.", "بوێر بە و بەرگری لە مافی خەڵک بکە."], "herc": ["پاشا چەند ئەرکێکی سەخت بە منداڵەکەت دەسپێرێت. لە ڕێگادا بێچووەشێرێک دەبێتە هاوڕێی. بە هاوکاریی یەکتر لە تەنیشت ئەژدیهای خەوتووەوە سێوێکی زێڕین دەهێنن و پێکەوە دەگەڕێنەوە لای پاشا.", "بە هاوکاری کارە سەختەکان ئاسانتر دەبن."], "gulliver": ["منداڵەکەت لە وڵاتی خەڵکێکی بچکۆلە بەئاگا دێتەوە. دوو پاشا لەسەر شێوەی شکاندنی هێلکە ناکۆکن. ڕازییان دەکات هەر کەس بە دڵی خۆی هێلکە بشکێنێت و بە بەلەم دەگەڕێتەوە ماڵەوە.", "دەکرێت جیاواز بیر بکەینەوە و هەر هاوڕێ بین."], "icarus": ["منداڵەکەت لەگەڵ باوکی بە پەڕ و مۆم باڵ دروست دەکات. لە خۆشیی فڕیندا زۆر بەرز دەبێتەوە و مۆمەکە دەتوێتەوە. بە سەلامەتی دادەبەزێت و جارێکی تر لە نزیک باوکی دەفڕێت.", "لە کاتی یاریشدا ئامۆژگارییەکانی دایک و باوک لەبیر مەکە."], "alice": ["منداڵەکەت بەدوای کەروێشکێکی سپیدا دەچێت و دەگاتە وڵاتێک کە لەوێ بچووک و گەورە دەبێت. لە باخچەی شاژن بە قسەی نەرم شاژنێکی تووڕە دەخاتە پێکەنین و دواتر دەگەڕێتەوە بۆ ماڵ.", "بە ئارامی قسە بکەین تا لە یەکتر تێبگەین."], "dorothy": ["ڕەشەبا ماڵی منداڵەکەت هەڵدەگرێت و دەیباتە وڵاتی ئۆز. لەسەر ڕێگا زەردەکە سێ هاوڕێ پەیدا دەکات. پێکەوە دەزانن هەر یەکەیان توانایەکی هەیە و منداڵەکەت دەگەڕێتەوە لای دایکی.", "هەندێک جار ئەو توانایەی بەدوایدا دەگەڕێین لە خۆماندایە."], "gerda": ["پارچە سەهۆڵێکی سیحراوی دڵی هاوڕێی منداڵەکەت سارد دەکات. منداڵەکەت بەناو دارستاندا دەڕوات و لە کۆشکی شاژنی بەفر دەیدۆزێتەوە. فرمێسکە گەرمەکانی سەهۆڵەکە دەتوێننەوە و پێکەوە دەگەڕێنەوە.", "هاوڕێی دڵسۆز لە ڕۆژی سەختدا لە تەنیشتمان دەمێنێتەوە."], "atalanta": ["لە ناو پێشبڕکێدا، منداڵەکەت کچێک دەبینێت کە کەوتووە و ئەژنۆی بریندارە. دەوەستێت و دەستی دەگرێت. دواتر بە هەموو هێزی ڕادەکات، یەکەم دەگات و هاوڕێیەکیش پەیدا دەکات.", "بۆ یارمەتیدانی کەسێک کات تەرخان بکە، تەنانەت کاتێک پەلەتە."], "heidi": ["منداڵەکەت لە چیا لەگەڵ باپیرەی دەژی. لە گەشتێکی شاردا هاوڕێیەکی نوێ دەناسێت. کاتێک هاوڕێکەی سەردانی چیا دەکات، بە هاندانی ئەو یەکەم هەنگاوەکانی دەنێت و هاوڕێیەتییان بەردەوام دەبێت.", "بە ئارامی هانی هاوڕێکەت بدە تا بە خۆی باوەڕ بکات."], "spiderman": ["منداڵەکەت دەبێتە سپایدەرمان و لە جەژنێکدا ڕۆبۆتێک دەبینێت کە گوێی دەئێشێت. هەنگێک لە گوێیدا گیر بووە! بە تۆڕەکەی دەرگای گوێی دەکاتەوە و بە گوڵێکی شین هەنگەکە دەهێنێتە دەرەوە.", "گوێ بگرە تا بزانیت چۆن یارمەتی بدەیت."], "batman": ["منداڵەکەت جلی باتمان لەبەر دەکات و لەگەڵ براکەی سێبەرێکی گەورەی دوو شاخ دەبینێت. هەردووکیان دەترسن و بانگی دایکیان دەکەن. بە چرادەستییەک دەزانن شاخەکان تەنها سێبەری گوێی کەروێشکێکی کاغەزین!", "پاڵەوانیش دەترسێت و دەتوانێت داوای یارمەتی بکات."], "superman": ["منداڵەکەت دەبێتە سوپەرمان و هەموو کارەکانی باخچە خۆی دەکات. دارا دەیەوێت خۆی گوڵ بچێنێت، بەڵام دەستی بە شیری ئاو ناگات. سوپەرمان بەردێک بۆی دادەنێت تا دارا خۆی ئاو بدات و گوڵەکەی گەورە بکات.", "پێش یارمەتیدان بپرسە «دەتەوێت چیت بۆ بکەم؟»"]};
+const brief=$('brief');
+$('summaryBtn').onclick=()=>{
+ if(!cur||brief.open)return;
+ const [summary,lesson]=briefs[curKey];
+ $('briefArt').src='cfg-'+curKey+'.webp';
+ $('briefTitle').textContent=cur.t;
+ $('briefText').textContent=summary;
+ $('briefLesson').textContent=lesson;
+ brief.showModal();
+ brief.querySelector('.briefBody').scrollTop=0;
+};
+$('briefClose').onclick=()=>brief.close();
+brief.addEventListener('close',()=>{HOLD=performance.now()+7000});
+brief.onclick=e=>{if(e.target===brief){const r=brief.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)brief.close()}};
+$('briefOrder').onclick=()=>{brief.close();openSheet();$('sx').focus({preventScroll:true})};
+
 let drag=null;
-const RX=e=>ROT?e.clientY:e.clientX,RY=e=>ROT?-e.clientX:e.clientY;
+const RX=e=>e.clientX,RY=e=>e.clientY;
 $('stage').addEventListener('pointerdown',e=>{if(!cur||drag||turning()||e.isPrimary===false||e.target.closest('.ctab'))return;drag={id:e.pointerId,x:RX(e),y:RY(e),t:performance.now(),lf:null,dir:0,a:0};$('stage').setPointerCapture?.(e.pointerId)});
 $('stage').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=RX(e)-drag.x,dy=RY(e)-drag.y;
   if(!drag.dir){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;drag.dir=dx>0?1:-1;
     if(idx+drag.dir<MIN||idx+drag.dir>MAX)return;const i=drag.dir>0?idx:idx-1;drag.lf=leaves[i]||null;if(drag.lf){drag.lf.style.zIndex=200;drag.lf.dataset.z=2+(L+2)*0.8}}
   if(!drag.lf)return;
-  const bb=$('book').getBoundingClientRect(),w=(ROT?bb.height:bb.width)*.85;
+  const bb=$('book').getBoundingClientRect(),w=bb.width*.85;
   let p=Math.min(1,Math.max(0,(drag.dir>0?dx:-dx)/w));
   drag.a=drag.dir>0?p*180:180-p*180;setLeaf(drag.lf,drag.a,false)});
 const end=e=>{
@@ -819,12 +861,12 @@ const end=e=>{
    return;
  }
  if(!d.dir&&Math.abs(dx)<8&&Math.abs(dy)<8){
-  const r=$('book').getBoundingClientRect();go(idx+((ROT?e.clientY<r.top+r.height/2:e.clientX<r.left+r.width/2)?1:-1))
+  const r=$('book').getBoundingClientRect();go(idx+((e.clientX<r.left+r.width/2)?1:-1))
  }
 };
 for(const event of ['pointerup','pointercancel','lostpointercapture'])$('stage').addEventListener(event,end);
 document.querySelectorAll('.shelf').forEach(sh=>sh.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash=c.dataset.k}));
-$('back').onclick=()=>{closeReader();location.hash='';home()};
+$('back').onclick=()=>{location.hash='';home()};
 $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
 document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowLeft')go(idx+1);if(e.key==='ArrowRight')go(idx-1)});
 
