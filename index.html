@@ -245,12 +245,69 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
 .gback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;direction:rtl}
 .gback b{font-size:clamp(12px,2.6cqw,26px)}.gback span{font-size:clamp(8px,1.5cqw,14px);opacity:.85;direction:ltr}
 .gin{filter:saturate(.6) brightness(1.15)}
-</style><style>.hban{display:block;width:100%;max-width:900px;margin:6px auto 14px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;aspect-ratio:8/3;object-fit:cover}</style></head>
+</style><style>.hban{display:block;width:100%;max-width:900px;margin:6px auto 14px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;overflow:hidden;background:#0a0705;border:0;padding:0}.hban video,.hban img{display:block;width:100%;height:auto;pointer-events:none}.hban:focus-visible{outline:3px solid var(--acc)}</style><style>.bagBtn,.bagMore,.bagDelete,.bagAdd{font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff30;border-radius:99px;background:#ffffff0d;color:white;min-height:42px}
+.bagBtn{flex:none;padding:0 12px;font-size:15px;color:#ffcd68;background:linear-gradient(#392812,#211706);border-color:#fdb43866}
+.bagCount{display:grid;place-items:center;min-width:23px;height:23px;padding:0 4px;border-radius:22px;background:#ffbd39;color:#301900;font-size:14px}
+.top .bagBtn{padding:0 8px;gap:4px}
+#story .top{gap:7px}
+@media(max-width:380px){#story .top .tag{display:none}#story .top .bagBtn{margin-inline-start:auto}}
+.bagAdd{width:calc(100% - 36px);margin:10px 18px 0;height:52px;color:#ffd47c;background:linear-gradient(#3b2a16,#221608);border-color:#ffd17a70;font-size:18px}
+.bagAdd+.ordb{margin-top:10px}
+#bag{width:calc(100% - 20px);max-width:460px;max-height:93vh;max-height:93dvh;margin:auto;padding:0;background:linear-gradient(150deg,#2b1d13,#120d09 70%);color:#fff;border-radius:26px;border:1px solid #ffffff30;box-shadow:0 24px 75px #0009}
+#bag::backdrop{background:#080402bd;backdrop-filter:blur(6px)}
+body:has(#bag[open]){overflow:hidden}
+#bagForm{--c:#ffb42c;padding:16px;overflow:auto;max-height:91vh;max-height:91dvh;overscroll-behavior:contain}
+.bagHead,.bagLine,.bagSum{display:flex;align-items:center;gap:10px}
+.bagHead{margin-bottom:14px;color:#ffd078;font-size:20px}
+.bagHead .sx{flex:none}
+.bagLine{padding:10px;background:#ffffff09;border:1px solid #ffffff1c;border-radius:18px;margin:8px 0}
+.bagLine img{width:58px;height:78px;object-fit:contain}
+.bagLine .fl{flex:1;margin:0;display:block}
+.bagLine b{display:block;font-size:15px;line-height:1.5}
+.bagLine input,.bagContact input,.bagContact textarea{padding:8px 11px;border-radius:12px;display:block;margin-top:5px}
+.bagDelete{flex:none;width:40px;height:40px;color:#ffb4a7}
+.bagSum{margin-top:14px;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;color:#ffe1a1;background:#ffb53113;border:1px solid #ffbd383d;padding:10px 14px;border-radius:16px}
+.bagSum small{display:block;width:100%;color:#ffcd70}
+.bagMore{width:100%;margin-top:8px;color:#ffd17e;font-size:15px}
+#bagForm .bagContact{margin:10px 0}
+#bagForm small{font-size:13px}
+#bagForm .send{width:100%;margin:12px 0 0;color:#301900;font-size:clamp(14px,4vw,17px);background:linear-gradient(#ffd372,#ffad16);border:1px solid #ffc64c}
+#bagForm .send .ic{font-size:22px}
+#bagEmpty{text-align:center;margin:28px auto 18px}
+#bagAlert{color:#ffb9aa;margin:6px 0;font-size:14px}
+.bagLine,.bagHead,.bagBtn,.bagAdd{gap:0}
+.bagLine .fl{margin:0 9px}
+.bagHead strong{margin:0 9px}
+.bagBtn .bagCount{margin-inline-start:7px}
+header .bagBtn svg,.bagAdd svg{margin-inline-end:7px}
+.bagLine input::placeholder,.bagContact input::placeholder,.bagContact textarea::placeholder{color:#b9aea5;opacity:1}
+#bagClose:focus{outline:none}
+#bagClose:focus-visible{outline:2px solid #ffcd69}
+#bagForm .bagContact small{color:#ffd27b}
+@media(max-width:355px){.bagLine img{width:44px;height:60px}.bagLine{padding:7px}.bagLine .fl{margin:0 5px}.bagLine b{font-size:14px}}
+</style></head>
 <body>
 <div class="app">
   <section id="home">
-    <header><div class="logo">جینیەس <b>ستۆری</b></div><div class="hpill">کتێبی تایبەت</div></header>
-    <img class="hban" src="banner.webp" alt="جینیەس ستۆری: چیرۆکەکەت هەڵبژێرە" onclick="document.getElementById('shelfB').scrollIntoView({behavior:'smooth',block:'start'})">
+    <header><div class="logo">جینیەس <b>ستۆری</b></div><button class="bagBtn" type="button" aria-haspopup="dialog" aria-controls="bag"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>جانتاکەم<span class="bagCount">0</span></button></header>
+    <button class="hban" type="button" aria-label="چیرۆکەکەت هەڵبژێرە" onclick="document.getElementById('shelfB').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})">
+      <video width="800" height="640" src="banner-animation.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" onerror="this.parentNode.innerHTML='&lt;img src=&quot;banner.webp&quot; alt=&quot;&quot;&gt;'"></video>
+    </button>
+    <script>
+    (() => {
+      const video = document.querySelector('.hban video');
+      if (!video) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const syncBanner = () => {
+        video.muted = true;
+        video.autoplay = !reduced.matches;
+        if (reduced.matches) video.pause();
+        else video.play().catch(() => {});
+      };
+      syncBanner();
+      reduced.addEventListener?.('change', syncBanner);
+    })();
+    </script>
     <p class="sub">چیرۆکێک هەڵبژێرە و نموونەی لاپەڕەکانی ببینە.</p>
     <div class="agebar" id="ageBar"><button class="ab on" data-a=""><span class="at">هەمووی</span><span class="ah">⭐</span></button><button class="ab" data-a="٢–٥"><span class="at">٢–٥ ساڵ</span><span class="ah">👶</span></button><button class="ab" data-a="٣–٧"><span class="at">٣–٧ ساڵ</span><span class="ah">🧒</span></button><button class="ab" data-a="٤–٨"><span class="at">٤–٨ ساڵ</span><span class="ah">🧒</span></button><button class="ab" data-a="٦–١٠"><span class="at">٦–١٠ ساڵ</span><span class="ah">🧑</span></button></div>
     <div class="shelf" id="shelfB"></div>
@@ -258,7 +315,7 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
   </section>
 
   <section id="story">
-    <div class="top"><button class="back" id="back" aria-label="گەڕانەوە">→</button><h2 id="sTitle"></h2><span class="tag" id="sTag"></span></div>
+    <div class="top"><button class="back" id="back" aria-label="گەڕانەوە">→</button><h2 id="sTitle"></h2><span class="tag" id="sTag"></span><button class="bagBtn" type="button" aria-haspopup="dialog" aria-controls="bag"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><span class="bagCount">0</span></button></div>
     <button type="button" class="pill summaryBtn" id="summaryBtn" aria-haspopup="dialog" aria-controls="brief"><span class="tx">پوختەی چیرۆکەکە بخوێنەوە</span><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>
 </button>
     <div class="layout">
@@ -266,7 +323,8 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
      <div><div class="intro" id="intro" hidden><b id="introB">✨ لەم کتێبەدا تەنها ٢ لاپەڕەی سەرەتا بە وێنە کراوە</b><span id="introS">تا ببینیت وێنەی منداڵەکەت چۆن دەگۆڕێت. لە لاپەڕەکانی تردا، وێنەی منداڵەکەت لە شوێنی خۆی دادەنرێت.</span></div><div class="text" id="txt"></div>
      <div class="nav"><button class="pill sm ghost" id="prev"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx">پێشوو</span></button><button class="pill sm ghost" id="next"><span class="tx">دواتر</span><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div></div>
     </div>
-    <div class="offer"><b>📘 ١ کتێب <em>١٣،٠٠٠</em> دینار</b><b>🎁 ٢ کتێب تەنها <em>١٧،٠٠٠</em> دینار</b><span class="od">🚚 گەیاندن خۆڕاییە</span></div>
+    <div class="offer"><b>📘 1 کتێب <em>13,000</em> دینار</b><b>🎁 2 کتێب تەنها <em>17,000</em> دینار</b><span class="od">🚚 گەیاندن خۆڕاییە</span></div>
+    <button type="button" class="bagAdd" id="bagAdd" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>زیادکردن بۆ جانتا</button>
     <button class="pill ordb" id="order2"><span class="tx">داواکردنی ئەم کتێبە</span><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     <p class="note">ئەمە نموونەیە؛ لە کتێبەکەدا منداڵی خۆتان دەبێتە پاڵەوانەکە.</p>
   </section>
@@ -280,8 +338,8 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
   <label class="fl"><span>ژمارەی مۆبایل</span><input id="fPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" aria-describedby="phoneTip" placeholder="07xx xxx xxxx"><small id="phoneTip">تکایە ژمارەکەت بە ئینگلیزی بنووسە <bdi dir="ltr">(0–9)</bdi></small></label>
   <label class="fl"><span>ناونیشان</span><textarea id="fAddr" rows="2" placeholder="شار، گەڕەک، نزیک..."></textarea></label>
   <fieldset id="qty"><legend>ژمارەی کتێب هەڵبژێرە</legend>
-   <label><input type="radio" name="qty" required value="one"><b>١ کتێب — ١٣،٠٠٠ دینار</b><small>گەیاندن خۆڕاییە</small></label>
-   <label><input type="radio" name="qty" value="two"><b>٢ کتێب — ١٧،٠٠٠ دینار</b><small>گەیاندن خۆڕاییە</small></label>
+   <label><input type="radio" name="qty" required value="one"><b>1 کتێب — 13,000 دینار</b><small>گەیاندن خۆڕاییە</small></label>
+   <label><input type="radio" name="qty" value="two"><b>2 کتێب — 17,000 دینار</b><small>گەیاندن خۆڕاییە</small></label>
    <label><input type="radio" name="qty" value="other"><b>ژمارەیەکی تر</b></label>
    <p hidden role="alert" id="qtyError">تکایە یەکێک لە سێ هەڵبژاردەکە هەڵبژێرە.</p>
   </fieldset>
@@ -289,6 +347,22 @@ background:radial-gradient(circle at 35% 30%,#ff7a8a,#e8173a 55%,#a50d26);box-sh
   <p class="snote">دوای ناردن، وێنەی منداڵەکەتان لە واتسئاپ بۆمان بنێرن.</p>
  </form>
 </div>
+<dialog id="bag" aria-labelledby="bagTitle" dir="rtl">
+ <form id="bagForm" novalidate>
+  <div class="bagHead"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><strong id="bagTitle">جانتای من</strong><span class="bagCount" aria-live="polite"></span><button type="button" class="sx" id="bagClose" aria-label="داخستن" autofocus>✕</button></div>
+  <div id="bagRows"></div>
+  <p id="bagEmpty">جانتاکەت بەتاڵە. چیرۆکێک هەڵبژێرە.</p>
+  <button type="button" class="bagMore" id="bagMore"></button>
+  <div id="bagDetails">
+   <div class="bagSum" aria-live="polite"><b id="bagQty"></b><b id="bagPrice"></b><small id="bagDelivery">گەیاندن خۆڕاییە</small></div>
+   <label class="fl bagContact"><span>ژمارەی مۆبایل</span><input type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxxx" id="bagPhone" required><small>تکایە ژمارەکەت بە ئینگلیزی بنووسە <bdi dir="ltr">(0–9)</bdi></small></label>
+   <label class="fl bagContact"><span>ناونیشان</span><textarea rows="2" autocomplete="street-address" placeholder="شار، گەڕەک، نزیک..." id="bagAddress" required></textarea></label>
+   <p id="bagAlert" role="alert" hidden></p>
+   <button class="pill send" type="submit"><span class="tx">ناردنی داواکاری بۆ واتسئاپ</span><span class="ic" aria-hidden="true">←</span></button>
+   <p class="snote">دوای ناردن، وێنەی منداڵەکەت لە واتسئاپ بۆمان بنێرە.</p>
+  </div>
+ </form>
+</dialog>
 <dialog id="brief" aria-labelledby="briefTitle" dir="rtl">
  <div class="shead"><img id="briefArt" alt=""><div><small>پوختەی چیرۆکەکە</small><h2 id="briefTitle"></h2></div><button id="briefClose" class="sx" type="button" aria-label="داخستن" autofocus>✕</button></div>
  <div class="briefBody" tabindex="0"><p id="briefText"></p><div class="briefMoral"><b>وانەی چیرۆک</b><p id="briefLesson"></p></div></div>
@@ -778,7 +852,7 @@ function go(j){
 }
 let HOLD=0;
 setInterval(()=>{
- if(!cur||brief.open||document.hidden||drag||turning()||!$('sheet').hidden||performance.now()<HOLD)return;
+ if(!cur||bag.open||brief.open||document.hidden||drag||turning()||!$('sheet').hidden||performance.now()<HOLD)return;
  if(idx<MAX)show(idx+1);
 },3000);
 $('stage').addEventListener('pointerdown',()=>{HOLD=performance.now()+7000},true);
@@ -786,11 +860,104 @@ $('stage').addEventListener('pointerdown',()=>{HOLD=performance.now()+7000},true
 
 const WA='9647510589488'; // WhatsApp number, e.g. 9647701234567
 let curKey='';
+const cartKey='genius.bag.v1', bag=$('bag');
+let items=[];
+try {
+ const saved=JSON.parse(localStorage.getItem(cartKey));
+ if(Array.isArray(saved)) items=saved.filter(k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(S,k)).map(k=>({k,name:''}));
+} catch {}
+function updateBadge(){
+ document.querySelectorAll('.bagCount').forEach(n=>n.textContent=String(items.length));
+ document.querySelectorAll('.bagBtn').forEach(b=>b.setAttribute('aria-label','جانتای من، '+items.length+' کتێب'));
+}
+function saveSelection(){
+ try{localStorage.setItem(cartKey,JSON.stringify(items.map(it=>it.k)))}catch{}
+ updateBadge();
+}
+function priceText(n){
+ return n===1?'13,000 دینار':n===2?'17,000 دینار':'نرخ لە واتسئاپ دیاری دەکرێت';
+}
+function drawBag(){
+ const n=items.length;
+ $('bagAlert').hidden=true;
+ $('bagDetails').hidden=!n;
+ $('bagEmpty').hidden=!!n;
+ $('bagQty').textContent=n+' کتێب';
+ $('bagPrice').textContent=priceText(n);
+ $('bagDelivery').hidden=n>2;
+ $('bagMore').textContent=n?'＋ زیادکردنی چیرۆکێکی تر':'هەڵبژاردنی چیرۆک';
+ const rows=$('bagRows');
+ rows.textContent='';
+ items.forEach((it,i)=>{
+   const row=document.createElement('div'), title=S[it.k].t;
+   row.className='bagLine';
+   row.innerHTML='<img alt=""><label class="fl"><b></b><input autocomplete="off" placeholder="ناوی منداڵ" required maxlength="90"></label><button type="button" class="bagDelete"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>';
+   row.querySelector('img').src='cfg-'+it.k+'.webp';
+   row.querySelector('b').textContent=title;
+   const field=row.querySelector('input'),remove=row.querySelector('button');
+   field.value=it.name;
+   field.setAttribute('aria-label','ناوی منداڵ بۆ '+title);
+   field.oninput=()=>it.name=field.value;
+   remove.setAttribute('aria-label','سڕینەوەی '+title);
+   remove.onclick=()=>{items.splice(i,1);saveSelection();drawBag();$('bagMore').focus({preventScroll:true})};
+   rows.append(row);
+ });
+}
+function showBag(){
+ drawBag();
+ bag.showModal();
+ $('bagForm').scrollTop=0;
+}
+updateBadge();
+document.querySelectorAll('.bagBtn').forEach(b=>b.onclick=showBag);
+$('bagAdd').onclick=()=>{
+ if(!cur)return;
+ items.push({k:curKey,name:''});
+ saveSelection();
+ showBag();
+ if(items.length>2)$('bagMore').scrollIntoView({block:'nearest'});
+};
+$('bagClose').onclick=()=>bag.close();
+bag.onclick=e=>{if(e.target===bag)bag.close()};
+$('bagMore').onclick=()=>{
+ bag.close();
+ if(cur){location.hash='';home()}
+ requestAnimationFrame(()=>$('ageBar').scrollIntoView({block:'start'}));
+};
+$('bagForm').oninput=e=>{
+ const el=e.target;
+ if(el.id==='bagPhone')el.value=el.value.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+ el.parentNode.classList.remove('bad');
+ el.removeAttribute('aria-invalid');
+ $('bagAlert').hidden=true;
+};
+function bagMessage(phone,address){
+ const n=items.length;
+ return ['سڵاو، دەمەوێت ئەم کتێبانە داوا بکەم.',...items.map((it,i)=>(i+1)+'. «'+S[it.k].t+'» — ناوی منداڵ: '+it.name.trim()),'ژمارەی کتێب: '+n,'کۆی گشتی: '+priceText(n),...(n<=2?['گەیاندن خۆڕاییە']:[]),'ژمارەی مۆبایل: '+phone,'ناونیشان: '+address].join('\n');
+}
+$('bagForm').onsubmit=e=>{
+ e.preventDefault();
+ if(!items.length)return;
+ const tel=$('bagPhone'),addr=$('bagAddress'),phone=tel.value.trim().replace(/[\s()-]/g,'');
+ function invalid(el,msg){
+  el.parentNode.classList.add('bad');el.setAttribute('aria-invalid','true');
+  $('bagAlert').textContent=msg;$('bagAlert').hidden=false;el.focus();
+ }
+ const fields=$('bagRows').querySelectorAll('input');
+ for(let i=0;i<items.length;i++){
+  items[i].name=fields[i].value.trim();
+  if(!items[i].name)return invalid(fields[i],'تکایە ناوی منداڵ بۆ هەر کتێبێک بنووسە.');
+ }
+ if(!/^\+?[0-9]{7,15}$/.test(phone))return invalid(tel,'ژمارەی مۆبایلەکەت بپشکنە.');
+ if(addr.value.replace(/\s/g,'').length<3)return invalid(addr,'تکایە ناونیشانەکەت بنووسە.');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(bagMessage(phone,addr.value.trim())),'_blank','noopener,noreferrer');
+};
+
 function phoneDigits(){
  return $('fPhone').value.trim().replace(/[\s()-]/g,'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
 }
 const quantity=()=>$('ordf').elements.namedItem('qty').value;
-const offers={one:'١ کتێب — ١٣،٠٠٠ دینار — گەیاندن خۆڕاییە',two:'٢ کتێب — ١٧،٠٠٠ دینار — گەیاندن خۆڕاییە',other:'ژمارەیەکی تر'};
+const offers={one:'1 کتێب — 13,000 دینار — گەیاندن خۆڕاییە',two:'2 کتێب — 17,000 دینار — گەیاندن خۆڕاییە',other:'ژمارەیەکی تر'};
 function waLink(){if(!quantity())return '#';const t=cur?cur.t:'';const msg=`سڵاو، دەمەوێت کتێبی «${t}» داوا بکەم.\nناوی منداڵ: ${$('fName').value.trim()}\nژمارەی مۆبایل: ${phoneDigits()}\nژمارەی کتێب: ${offers[quantity()]}\nناونیشان: ${$('fAddr').value.trim()}`;return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
 let sheetTimer;function openSheet(){if(!cur)return;clearTimeout(sheetTimer);
  if($('ordf').dataset.story!==curKey){
@@ -868,7 +1035,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])$('stage')
 document.querySelectorAll('.shelf').forEach(sh=>sh.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash=c.dataset.k}));
 $('back').onclick=()=>{location.hash='';home()};
 $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
-document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowLeft')go(idx+1);if(e.key==='ArrowRight')go(idx-1)});
+document.addEventListener('keydown',e=>{if(!cur||brief.open||bag.open||!$('sheet').hidden)return;if(e.key==='ArrowLeft')go(idx+1);if(e.key==='ArrowRight')go(idx-1)});
 
 const pre=k=>{const t=S[k];if(!t||t._pre)return;t._pre=1;(t.np?[]:t.n?[1,2]:t.p.slice(0,6)).forEach(n=>{const im=new Image();im.decoding='async';im.src=pg(t,n)});(t.cv||[]).forEach(f=>{const im=new Image();im.src=`${f}.jpg`})};
 document.querySelectorAll('.shelf').forEach(sh=>{sh.addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(c)pre(c.dataset.k)},{passive:true});sh.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(c)pre(c.dataset.k)})});
@@ -876,7 +1043,7 @@ document.querySelectorAll('.shelf').forEach(sh=>{sh.addEventListener('pointerdow
 const fitLab=()=>document.querySelectorAll('.card .see b').forEach(b=>{let f=innerWidth<=700?14:19;b.style.fontSize=f+'px';while(b.scrollWidth>b.clientWidth&&f>10){f-=.5;b.style.fontSize=f+'px'}});
 fitLab();addEventListener('resize',fitLab);document.fonts&&document.fonts.ready.then(fitLab);
 addEventListener('load',()=>{Object.keys(S).forEach(pre);['bL','bR','gL','gR'].forEach(t=>{const im=new Image();im.src=`tpl-${t}.jpg`})});
-const route=()=>{const h=location.hash.slice(1);h&&S[h]?open(h):home()};
+const route=()=>{if(bag.open)bag.close();const h=location.hash.slice(1);h&&S[h]?open(h):home()};
 window.addEventListener('hashchange',route);route();
 }
 </script>
